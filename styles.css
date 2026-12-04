@@ -222,3 +222,7 @@ h3 { font-size: 21px; line-height: 1.2; }
 .signup-card button{padding:12px 20px;border:0;border-radius:10px;background:var(--navy);color:var(--white);font:inherit;font-weight:700;cursor:pointer}
 .signup-card .fineprint{font-size:.8rem;color:var(--muted)}
 .signup-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.signup-card form{flex-direction:row}
+.signup-check{flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:.9rem}
+.signup-check input{margin-top:3px}
+.signup-store{font-size:.9rem;margin-top:10px}

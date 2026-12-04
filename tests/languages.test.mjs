@@ -29,6 +29,11 @@ test('formulaire actif = double opt-in Brevo + honeypot + case consentement text
     assert.match(h, /action="https:\/\/[a-z0-9.-]+\.sibforms\.com\/serve\//);
     assert.match(h, /name="email_address_check"/);
     assert.match(h, /privacy/);
+    assert.match(h, /name="OPT_IN" value="1" required/);
+    assert.match(h, /name="POCKLUNE_SERIE" value="1">/);
+    assert.doesNotMatch(h, /POCKLUNE_SERIE[^>]*checked/);
+    assert.doesNotMatch(h, /2 per month|2 par mois|2 al mes/);
+    assert.match(h, /class="signup-store"[\s\S]*apps\.apple\.com[\s\S]*play\.google\.com/);
   }
 });
 test('page de remerciement et modèle présents', () => {
