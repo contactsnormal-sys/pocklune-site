@@ -3,7 +3,7 @@
 <head>
   <link rel="canonical" href="https://contactsnormal-sys.github.io/pocklune-site/es.html">
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; font-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; font-src 'self'; form-action 'self' https://*.sibforms.com; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pocklune es una app de presupuesto privada, sin conexión bancaria. Mira lo que te queda por gastar y por qué.">
@@ -97,7 +97,23 @@
       </div>
     </section>
 
-    <!--signup--><!--/signup-->
+    <!--signup-->
+    <section id="signup" class="section">
+      <div class="shell"><div class="card signup-card">
+        <h2>Recibe una plantilla gratuita de presupuesto por sobres</h2><p>Una hoja de cálculo sencilla (EN/FR/ES) para repartir tu dinero en sobres. Confirma tu correo y recibe el enlace de descarga.</p>
+        <form action="https://ce2810f9.sibforms.com/serve/MUIFABkDC8g0KLvawXVbqahDFFWML7NS_jk-m5R7wPi8Dk84znmkGijhlEkBRnbfOJcWHDaX7H6AvQLcPwvXHBV4_AAQXy3CBvWyi_3TS9Nw9-tKyOBr1Iwx4REpzRIly_TsJv9Egpwbo507P6zJA2Sr2ARMuKcGuCVZcdoeOjvKl4W0xcw39uWCFDoMFVZfkVtKcuMmIgT-tafR5w==" method="POST" data-pocklune-signup>
+          <label class="signup-hp">Tu correo<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></label>
+          <input type="email" name="EMAIL" required autocomplete="email" placeholder="Tu correo" aria-label="Tu correo">
+          <input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">
+          <label class="signup-check"><input type="checkbox" name="OPT_IN" value="1" required> Envíame la plantilla gratuita por correo (un correo de confirmación y después el enlace de descarga).</label>
+          <label class="signup-check"><input type="checkbox" name="POCKLUNE_SERIE" value="1"> Opcional: envíame también 4 correos con consejos de presupuesto durante 7 días y la oferta de Pocklune.</label>
+          <button type="submit">Recibir la plantilla</button>
+        </form>
+        <p class="fineprint">Sin la casilla opcional, solo recibes la confirmación y la plantilla. Date de baja cuando quieras con el enlace de cada correo o escribiendo a contactsnormal@gmail.com. Datos tratados por Pocklune (2J LAMBRE) con Brevo (Francia/UE). Consulta la <a href="./privacy-en.html">política de privacidad (en inglés)</a>.</p>
+        <p class="signup-store">No necesitas correo para probar la app: descarga Pocklune directamente en la <a href="https://apps.apple.com/app/id6807771884">App Store</a> o en <a href="https://play.google.com/store/apps/details?id=com.pocklune.app&amp;utm_source=site&amp;utm_medium=owned_web&amp;utm_campaign=pocklune_2026q4">Google Play</a>.</p>
+      </div></div>
+    </section>
+    <!--/signup-->
     <section id="telecharger" class="section dark">
       <div class="shell">
         <div class="cta">
