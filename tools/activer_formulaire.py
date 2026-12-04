@@ -31,7 +31,9 @@ def apply(url):
         new=block(l,url) if url else '<!--signup--><!--/signup-->'
         t2=re.sub(r'<!--signup-->.*?<!--/signup-->',lambda m:new,t,flags=re.S)
         t2=re.sub(r"form-action [^;]*;",("form-action 'self' https://*.sibforms.com;" if url else "form-action 'none';"),t2,count=1)
-        assert t2!=t or url is None
+        t2=re.sub(r"(connect-src 'self')( https://\*\.sibforms\.com)?",lambda m:m.group(1)+(' https://*.sibforms.com' if url else ''),t2,count=1)
+        t2=t2.replace('  <script defer src="./signup.js"></script>\n','')
+        if url: t2=t2.replace('  <script defer src="./analytics-consent.js"></script>','  <script defer src="./analytics-consent.js"></script>\n  <script defer src="./signup.js"></script>',1)
         open(f,'w',encoding='utf-8').write(t2)
 if __name__=='__main__':
     a=sys.argv[1:]

@@ -226,3 +226,4 @@ h3 { font-size: 21px; line-height: 1.2; }
 .signup-check{flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:.9rem}
 .signup-check input{margin-top:3px}
 .signup-store{font-size:.9rem;margin-top:10px}
+.signup-msg{font-weight:700;margin-top:8px}
