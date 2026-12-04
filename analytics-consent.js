@@ -63,6 +63,10 @@
     }
   };
 
+  const L = { en: { t: 'Site measurement and advertising', p: 'With your consent, Pocklune uses Google Analytics, Google Tag Manager and Google Ads tags to measure useful pages and the effectiveness of its campaigns. No advertising or analytics tracker is loaded before your choice. This does not concern data in the Pocklune app.', r: 'Refuse all', a: 'Accept all', s: 'Site privacy' },
+    es: { t: 'Medición y publicidad del sitio', p: 'Con tu consentimiento, Pocklune usa Google Analytics, Google Tag Manager y etiquetas de Google Ads para medir las páginas útiles y la eficacia de sus campañas. No se carga ningún rastreador publicitario ni analítico antes de tu elección. Esto no afecta a los datos de la app Pocklune.', r: 'Rechazar todo', a: 'Aceptar todo', s: 'Privacidad del sitio' },
+    fr: { t: 'Mesure et publicité du site', p: 'Avec votre accord, Pocklune utilise Google Analytics, Google Tag Manager et les balises Google Ads pour mesurer les pages utiles et l’efficacité de ses campagnes. Aucun traceur publicitaire ou analytique n’est chargé avant votre choix. Cela ne concerne pas les données de l’application Pocklune.', r: 'Tout refuser', a: 'Tout accepter', s: 'Confidentialité du site' } };
+  const tx = L[(document.documentElement.lang || 'fr').slice(0, 2)] || L.fr;
   const closeDialog = ({ restoreFocus = true } = {}) => {
     document.querySelector('.pocklune-consent')?.remove();
     if (restoreFocus && previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
@@ -78,11 +82,11 @@
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', 'pocklune-consent-title');
     dialog.innerHTML = `
-      <h2 id="pocklune-consent-title">Mesure et publicité du site</h2>
-      <p>Avec votre accord, Pocklune utilise Google Analytics, Google Tag Manager et les balises Google Ads pour mesurer les pages utiles et l’efficacité de ses campagnes. Aucun traceur publicitaire ou analytique n’est chargé avant votre choix. Cela ne concerne pas les données de l’application Pocklune.</p>
+      <h2 id="pocklune-consent-title">${tx.t}</h2>
+      <p>${tx.p}</p>
       <div class="pocklune-consent-actions">
-        <button type="button" data-choice="refuse">Tout refuser</button>
-        <button type="button" data-choice="accept">Tout accepter</button>
+        <button type="button" data-choice="refuse">${tx.r}</button>
+        <button type="button" data-choice="accept">${tx.a}</button>
       </div>`;
     dialog.addEventListener('click', (event) => {
       const button = event.target.closest('button[data-choice]');
@@ -124,7 +128,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'pocklune-consent-settings';
-    button.textContent = 'Confidentialité du site';
+    button.textContent = tx.s;
     button.addEventListener('click', showDialog);
     document.body.append(button);
   };

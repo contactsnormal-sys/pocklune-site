@@ -4,7 +4,7 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(new URL('../analytics-consent.js', import.meta.url), 'utf8');
-const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const home = readFileSync(new URL('../fr.html', import.meta.url), 'utf8');
 
 function heroCalculatorLink() {
   const hero = home.split('<section class="hero shell">')[1].split('</section>')[0];

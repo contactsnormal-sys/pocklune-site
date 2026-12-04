@@ -11,8 +11,8 @@ const stores = [
   'https://play.google.com/store/apps/details?id=com.pocklune.app',
 ];
 const pages = [
-  { lang: 'fr', file: 'application-budget-sans-connexion-bancaire.html', home: 'index.html' },
-  { lang: 'en', file: 'envelope-budget-app-no-bank-link.html', home: 'en.html' },
+  { lang: 'fr', file: 'application-budget-sans-connexion-bancaire.html', home: 'fr.html' },
+  { lang: 'en', file: 'envelope-budget-app-no-bank-link.html', home: 'index.html' },
   { lang: 'es', file: 'app-presupuesto-sin-banco.html' },
 ];
 const read = (file) => {

@@ -211,3 +211,14 @@ h3 { font-size: 21px; line-height: 1.2; }
 .faq-list details summary{cursor:pointer;list-style:none}
 .faq-list details summary h3{display:inline;margin:0}
 .faq-list details p{margin-top:10px}
+
+/* Language selector + email signup (2026-12) */
+.lang-switch{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;margin:0 8px;vertical-align:middle}
+.lang-switch a{padding:4px 9px;border-radius:999px;font-size:.8rem;font-weight:700;text-decoration:none;color:var(--navy)}
+.lang-switch a[aria-current="page"]{background:var(--navy);color:var(--white)}
+.signup-card{max-width:640px;margin:0 auto;text-align:center}
+.signup-card form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 8px}
+.signup-card input[type=email]{flex:1 1 260px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.signup-card button{padding:12px 20px;border:0;border-radius:10px;background:var(--navy);color:var(--white);font:inherit;font-weight:700;cursor:pointer}
+.signup-card .fineprint{font-size:.8rem;color:var(--muted)}
+.signup-hp{position:absolute;left:-9999px;height:0;overflow:hidden}

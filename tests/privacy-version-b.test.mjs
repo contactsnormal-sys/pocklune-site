@@ -108,6 +108,6 @@ test('suppression : structure de sécurité et ressources conservées', () => {
   const html = read('account-deletion.html');
   const before = baseline('account-deletion.html');
   for (const pattern of [/<meta http-equiv="Content-Security-Policy"[^>]*>/, /<meta name="referrer"[^>]*>/, /<script defer[^>]*><\/script>/]) assert.equal(html.match(pattern)?.[0], before.match(pattern)?.[0]);
-  for (const link of before.matchAll(/href="([^"]+)"/g)) assert.ok(html.includes(`href="${link[1]}"`), link[1]);
+  for (const link of before.matchAll(/href="([^"]+)"/g)) { const expected = link[1] === './index.html' ? './fr.html' : link[1]; assert.ok(html.includes(`href="${expected}"`), link[1]); }
   assert.doesNotMatch(html, /[�]|derniere|Donnees|Delai|supprimees|associee|donnees financieres/);
 });

@@ -33,8 +33,8 @@ for (const [file, heading, date] of [
 }
 
 for (const [file, primary, privacy, label, navLabel] of [
-  ['index.html', 'https://www.youtube.com/@PockluneBudgetsimple', './privacy.html', 'Nos vidéos sur YouTube', 'Chaînes YouTube'],
-  ['en.html', 'https://www.youtube.com/@PockluneBudget', './privacy-en.html', 'Our videos on YouTube', 'YouTube channels'],
+  ['fr.html', 'https://www.youtube.com/@PockluneBudgetsimple', './privacy.html', 'Nos vidéos sur YouTube', 'Chaînes YouTube'],
+  ['index.html', 'https://www.youtube.com/@PockluneBudget', './privacy-en.html', 'Our videos on YouTube', 'YouTube channels'],
 ]) {
   test(`${file} : chaînes YouTube et confidentialité accessibles dans le pied de page`, () => {
     const html = read(file);
