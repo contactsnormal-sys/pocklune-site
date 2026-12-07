@@ -98,16 +98,23 @@ test('suppression : données annoncées et budget conservé uniquement sur l’a
 
 test('suppression : RevenueCat, contact avant suppression et prévention des abus explicités', () => {
   const text = read('account-deletion.html').replace(/<[^>]+>/g, '');
-  assert.ok(text.includes("Les achats et abonnements sont gérés par l'App Store ou Google Play et par notre prestataire de paiement RevenueCat ; pour en demander l'effacement, écrivez à contactsnormal@gmail.com depuis l'adresse du compte avant de supprimer le compte."));
+  assert.ok(text.includes("Les achats et abonnements sont gérés par l'App Store ou Google Play et par notre prestataire de paiement RevenueCat ; pour en demander l’effacement, utilisez le formulaire ci-dessous depuis l’adresse du compte, avant de supprimer le compte."));
   assert.ok(text.includes("OpenAI peut conserver une demande d'analyse approfondie jusqu'à 30 jours pour prévenir les abus."));
-  assert.match(text, /depuis l'adresse du compte/);
+  assert.match(text, /depuis l’adresse du compte/);
   assert.doesNotMatch(text, /délai raisonnable|automatically delete|effacement automatique/i);
 });
 
 test('suppression : structure de sécurité et ressources conservées', () => {
   const html = read('account-deletion.html');
   const before = baseline('account-deletion.html');
-  for (const pattern of [/<meta http-equiv="Content-Security-Policy"[^>]*>/, /<meta name="referrer"[^>]*>/, /<script defer[^>]*><\/script>/]) assert.equal(html.match(pattern)?.[0], before.match(pattern)?.[0]);
-  for (const link of before.matchAll(/href="([^"]+)"/g)) { const expected = link[1] === './index.html' ? './fr.html' : link[1]; assert.ok(html.includes(`href="${expected}"`), link[1]); }
+  const pinForm = (tag) => tag.replace(`form-action 'none'`, `form-action 'self' https://ce2810f9.sibforms.com`);
+  assert.equal(html.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)?.[0], pinForm(before.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)?.[0]));
+  for (const pattern of [/<meta name="referrer"[^>]*>/, /<script defer[^>]*><\/script>/]) assert.equal(html.match(pattern)?.[0], before.match(pattern)?.[0]);
+  for (const link of before.matchAll(/href="([^"]+)"/g)) {
+    if (link[1].startsWith('mailto:')) continue; // le formulaire remplace l’adresse affichée
+    const expected = link[1] === './index.html' ? './fr.html' : link[1];
+    assert.ok(html.includes(`href="${expected}"`), link[1]);
+  }
+  assert.match(html, /action="https:\/\/ce2810f9\.sibforms\.com\/serve\//);
   assert.doesNotMatch(html, /[�]|derniere|Donnees|Delai|supprimees|associee|donnees financieres/);
 });
