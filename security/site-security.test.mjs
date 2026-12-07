@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { dirname, relative, resolve } from 'node:path';
 import test from 'node:test';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -38,11 +38,16 @@ test('every HTML entry applies restrictive CSP and referrer policy before loadin
         assert.equal(data['@context'], 'https://schema.org', page);
         continue; // Données structurées non exécutables ; la CSP reste inchangée.
       }
-      assert.match(script[1], /src="\.\//, page);
+      assert.match(script[1], page.startsWith('new/') ? /src="\.\.?\// : /src="\.\//, page);
       assert.equal(script[2].trim(), '', page);
     }
-    for (const link of html.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/g)) {
-      await readFile(resolve(root, link[1]));
+    // Pages sous new/ : les chemins ./ et ../ sont relatifs au document, pas à la racine du dépôt.
+    const pageDir = page.startsWith('new/') ? resolve(root, dirname(page)) : root;
+    const pathRe = page.startsWith('new/') ? /(?:src|href)="(\.\.?\/[^"#?]+)"/g : /(?:src|href)="(\.\/[^"#?]+)"/g;
+    for (const link of html.matchAll(pathRe)) {
+      const file = resolve(pageDir, link[1]);
+      assert.equal(relative(root, file).startsWith('..'), false, page);
+      await readFile(file);
     }
   }
 });
