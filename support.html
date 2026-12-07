@@ -3,7 +3,7 @@
 <head>
   <link rel="canonical" href="https://contactsnormal-sys.github.io/pocklune-site/support.html">
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; font-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; font-src 'self'; form-action 'self' https://*.sibforms.com; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Aide, abonnement et suppression de compte Pocklune.">
@@ -11,14 +11,25 @@
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./analytics-consent.js"></script>
   <link rel="stylesheet" href="./assets/analytics-consent.css">
+  <script defer src="./signup.js"></script>
 </head>
 <body>
-  <header class="site-header"><nav class="nav shell" aria-label="Navigation principale"><a class="brand" href="./fr.html"><img src="./assets/pocklune-mark.png" alt="">Pocklune</a><div class="nav-links"><a href="./pricing.html">Offres</a><a href="./security.html">Sécurité</a><a class="button" href="mailto:contactsnormal@gmail.com">Nous contacter</a></div></nav></header>
+  <header class="site-header"><nav class="nav shell" aria-label="Navigation principale"><a class="brand" href="./fr.html"><img src="./assets/pocklune-mark.png" alt="">Pocklune</a><div class="nav-links"><a href="./pricing.html">Offres</a><a href="./security.html">Sécurité</a><a class="button" href="#contact-form">Nous contacter</a></div></nav></header>
   <main>
     <section class="page-hero shell"><p class="eyebrow">Aide Pocklune</p><h1>Une réponse claire, sans demander vos données financières.</h1><p class="lead">N’envoyez jamais de mot de passe, code de vérification, numéro de carte, reçu, photo ou détail de budget par e-mail.</p><div class="language-notice"><p lang="fr"><strong>Langues :</strong> l'aide de référence complète est actuellement en français.</p><p lang="en"><strong>Languages:</strong> the complete reference support content is currently available in French.</p><p lang="es"><strong>Idiomas:</strong> el contenido completo de soporte de referencia está disponible actualmente en francés.</p></div></section>
     <section class="shell prose">
-      <h2>Contacter Pocklune</h2><p>Depuis l’application, utilisez le formulaire authentifié « Contact Pocklune ». Si vous ne pouvez pas ouvrir l’application, écrivez à <a href="mailto:contactsnormal@gmail.com">contactsnormal@gmail.com</a>. Éditeur : voir les <a href="./legal-notice.html">mentions légales</a>.</p>
-      <p>Courriel : <a href="mailto:contactsnormal@gmail.com">contactsnormal@gmail.com</a>.</p>
+      <h2>Contacter Pocklune</h2><p>Depuis l’application, utilisez le formulaire authentifié « Contact Pocklune ». Si vous ne pouvez pas ouvrir l’application, utilisez le formulaire ci-dessous. Éditeur : voir les <a href="./legal-notice.html">mentions légales</a>.</p>
+      <h3>Formulaire de contact</h3><p>Utilisez le formulaire ci-dessous. Après confirmation, répondez à notre e-mail pour joindre l’équipe.</p>
+      <form id="contact-form" class="signup-form" action="https://ce2810f9.sibforms.com/serve/MUIFABkDC8g0KLvawXVbqahDFFWML7NS_jk-m5R7wPi8Dk84znmkGijhlEkBRnbfOJcWHDaX7H6AvQLcPwvXHBV4_AAQXy3CBvWyi_3TS9Nw9-tKyOBr1Iwx4REpzRIly_TsJv9Egpwbo507P6zJA2Sr2ARMuKcGuCVZcdoeOjvKl4W0xcw39uWCFDoMFVZfkVtKcuMmIgT-tafR5w==" method="POST" data-pocklune-signup>
+        <label class="signup-hp">Votre e-mail<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></label>
+        <label for="contact-email">Votre e-mail</label>
+        <input id="contact-email" type="email" name="EMAIL" required autocomplete="email" placeholder="vous@exemple.fr">
+        <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
+        <label class="signup-check"><input type="checkbox" name="OPT_IN" value="1" required> Oui, envoyez-moi le modèle gratuit (un e-mail de confirmation, puis le lien). Je pourrai ensuite répondre à cet e-mail pour joindre l’équipe. Désinscription à tout moment.</label>
+        <button type="submit">Envoyer</button>
+      </form>
+      <p class="fineprint">Après confirmation, répondez à notre e-mail : votre réponse parvient à l’équipe. Aucune adresse e-mail n’est affichée sur cette page.</p>
+
       <h2>Gérer ou annuler un abonnement</h2><p>Sur iPhone : Réglages → votre nom → Abonnements → Pocklune. Sur Android : Google Play → Profil → Paiements et abonnements → Abonnements → Pocklune. Utilisez le compte Apple ou Google qui a souscrit l’abonnement. L’annulation bloque le prochain renouvellement ; la désinstallation et la suppression du compte ne résilient pas l’abonnement.</p>
       <p>Consultez les instructions officielles <a href="https://support.apple.com/fr-fr/118428">Apple</a> ou <a href="https://support.google.com/googleplay/answer/7018481?hl=fr">Google Play</a>. Pocklune ne peut pas annuler l’abonnement à votre place.</p>
       <h2>Restaurer un achat</h2><p>Connectez-vous au compte Pocklune concerné et au compte Apple ou Google ayant effectué l’achat, ouvrez les offres et choisissez « Restaurer mes achats » (aussi dans Profil › Abonnement). Ne rachetez pas un abonnement pour tenter de le restaurer. Une restauration entre Apple et Google Play n’est pas garantie par cette procédure ; contactez le support si le droit reste absent.</p>
